@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Italské tažení 2026</title>
+
+<style>
+    body{
+        margin:0;
+        background:#0b0b0b;
+        color:white;
+        font-family:Arial, Helvetica, sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+    }
+
+    .container{
+        text-align:center;
+        width:90%;
+        max-width:1100px;
+    }
+
+    .banner{
+        width:100%;
+        max-width:1000px;
+        border-radius:20px;
+        box-shadow:0 0 40px rgba(255,255,255,0.15);
+    }
+
+    h1{
+        margin-top:30px;
+        font-size:48px;
+        letter-spacing:3px;
+        color:#f0d08a;
+    }
+
+    .countdown{
+        margin-top:30px;
+        display:flex;
+        justify-content:center;
+        gap:25px;
+        flex-wrap:wrap;
+    }
+
+    .box{
+        background:#151515;
+        border:2px solid #333;
+        border-radius:20px;
+        padding:25px;
+        min-width:160px;
+        box-shadow:0 0 20px rgba(255,255,255,0.08);
+    }
+
+    .number{
+        font-size:70px;
+        font-weight:bold;
+        color:white;
+    }
+
+    .label{
+        margin-top:10px;
+        font-size:22px;
+        color:#d7b46a;
+        text-transform:uppercase;
+    }
+
+    .date{
+        margin-top:40px;
+        font-size:34px;
+        color:#f0d08a;
+        font-weight:bold;
+    }
+
+    @media(max-width:700px){
+        .number{
+            font-size:50px;
+        }
+
+        .box{
+            min-width:120px;
+            padding:20px;
+        }
+
+        h1{
+            font-size:34px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TVŮJ OBRÁZEK -->
+    <img src="italske_tazeni.png" class="banner" alt="Italské tažení">
+
+    <h1>ODPOČET DO ZAČÁTKU</h1>
+
+    <div class="countdown">
+
+        <div class="box">
+            <div class="number" id="days">0</div>
+            <div class="label">Dní</div>
+        </div>
+
+        <div class="box">
+            <div class="number" id="hours">0</div>
+            <div class="label">Hodin</div>
+        </div>
+
+        <div class="box">
+            <div class="number" id="minutes">0</div>
+            <div class="label">Minut</div>
+        </div>
+
+        <div class="box">
+            <div class="number" id="seconds">0</div>
+            <div class="label">Sekund</div>
+        </div>
+
+    </div>
+
+    <div class="date">
+        25. 7. 2026 — 08:00 ráno
+    </div>
+
+</div>
+
+<script>
+
+    // Datum cíle
+    const targetDate = new Date("2026-07-25T08:00:00").getTime();
+
+    function updateCountdown() {
+
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        if (difference <= 0) {
+
+            document.getElementById("days").innerHTML = "0";
+            document.getElementById("hours").innerHTML = "0";
+            document.getElementById("minutes").innerHTML = "0";
+            document.getElementById("seconds").innerHTML = "0";
+
+            return;
+        }
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+        const hours = Math.floor(
+            (difference % (1000 * 60 * 60 * 24))
+            / (1000 * 60 * 60)
+        );
+
+        const minutes = Math.floor(
+            (difference % (1000 * 60 * 60))
+            / (1000 * 60)
+        );
+
+        const seconds = Math.floor(
+            (difference % (1000 * 60))
+            / 1000
+        );
+
+        document.getElementById("days").innerHTML = days;
+        document.getElementById("hours").innerHTML = hours;
+        document.getElementById("minutes").innerHTML = minutes;
+        document.getElementById("seconds").innerHTML = seconds;
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
